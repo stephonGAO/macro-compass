@@ -1,0 +1,28 @@
+name: macro-compass
+services:
+  backend:
+    build: ./backend
+    environment:
+      COMPASS_DATABASE: /var/lib/compass/dashboard.db
+      COMPASS_TIMEZONE: Asia/Shanghai
+      COMPASS_DAILY_AT: ${COMPASS_DAILY_AT:-07:30}
+      COMPASS_SCHEDULER: ${COMPASS_SCHEDULER:-1}
+    volumes:
+      - data:/var/lib/compass
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8000/api/health',timeout=3).read()"]
+      interval: 5s
+      timeout: 4s
+      retries: 10
+      start_period: 3s
+    restart: unless-stopped
+  frontend:
+    build: ./frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${COMPASS_PORT:-8780}:80"
+    restart: unless-stopped
+volumes:
+  data:

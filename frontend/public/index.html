@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="全球宏观金融数据看板，覆盖利率、美债、美元流动性、通胀、增长和跨资产行情。">
+  <title>宏观罗盘 · 全球宏观数据看板</title>
+  
+  <link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+  <a href="#main" class="skip">跳到数据看板</a>
+  <header class="site-header">
+    <div class="shell topbar">
+      <a href="#overview" class="brand" aria-label="宏观罗盘首页"><span class="brand-mark" aria-hidden="true"></span><span>宏观罗盘</span></a>
+      <nav class="nav" aria-label="专题导航">
+        <a href="#overview" aria-current="location">总览</a><a href="#rates">利率与美债</a><a href="#liquidity">美元流动性</a><a href="#economy">通胀与增长</a><a href="#markets">跨资产</a><a href="#calendar">经济日历</a>
+      </nav>
+      <div class="top-actions">
+        <button class="search-button" id="search-open" type="button" aria-label="搜索指标"><span class="search-icon" aria-hidden="true"></span><span class="search-label">搜索指标</span><kbd>/</kbd></button>
+        <button class="snapshot" data-info="sync-status" type="button"><span class="status-led"></span><span id="refresh-status">数据状态</span></button>
+        <button type="button" class="snapshot refresh-button" id="refresh-action">刷新数据</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="shell">
+    <div class="ticker" id="ticker" aria-label="市场报价速览"></div>
+    <p id="refresh-message" class="refresh-message" role="status" hidden></p>
+
+    <section class="hero" id="overview" aria-labelledby="hero-title">
+      <div class="hero-picture" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <div class="hero-date"><span></span><time id="snapshot-date" datetime="2026-12-10">2026.12.10</time><b>采集日 · 北京时间</b></div>
+        <h1 id="hero-title">全球宏观观测台</h1>
+        <p>跟踪利率、流动性与增长，观察市场如何重新定价。</p>
+        <button class="hero-event" data-info="fomc" type="button"><span class="event-tag">FOMC</span><span id="hero-policy">联邦基金目标区间</span><span class="event-detail">解读</span></button>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="signals-title">
+      <div class="section-title"><h2 id="signals-title">核心指标</h2><span>各指标按实际观测日期展示</span></div>
+      <div class="metrics" id="metrics"></div>
+    </section>
+
+    <section class="section-block" id="rates" aria-labelledby="rates-title">
+      <div class="section-title"><h2 id="rates-title">利率与美债</h2><div class="section-actions"><button class="text-button" type="button" data-info="curves">曲线口径</button><a class="history-entry" id="history-open" href="#history" aria-controls="history" aria-expanded="false">历史研究</a></div></div>
+      <div class="rates-stack">
+        <article class="panel chart-panel">
+          <div class="panel-head">
+            <div><h3 id="chart-title">美债收益率</h3><p id="chart-subtitle">比较短端政策预期和长端定价</p></div>
+            <span class="chart-range-info" id="chart-range-info"></span>
+          </div>
+          <div class="plot-controls">
+            <div class="plot-tabs" id="chart-tabs" aria-label="图表主题"></div>
+            <div class="plot-actions">
+              <div class="segmented chart-ranges" id="ranges" aria-label="趋势时间范围"></div>
+              <label class="select-wrap chart-range-compact">
+                <span class="sr-only">趋势时间范围</span>
+                <select id="range-select"></select>
+              </label>
+              <button class="text-button export-button" id="export-chart" type="button" aria-label="导出 CSV" title="导出所选区间和指标的原频率观测"><span class="export-label">导出 </span>CSV</button>
+            </div>
+          </div>
+          <div class="plot-wrap">
+            <canvas id="trend" tabindex="0" aria-labelledby="chart-title" aria-describedby="chart-help">趋势数据可通过导出 CSV 查看。</canvas>
+            <div class="tooltip" id="trend-tip" hidden></div>
+          </div>
+          <p id="chart-help" class="sr-only">使用左右方向键浏览观测日期。</p>
+          <div class="legend" id="legend" aria-label="显示或隐藏指标"></div>
+        </article>
+        <section class="panel liquidity-monitor" id="liquidity-monitor" aria-labelledby="liq-title">
+          <div class="panel-head">
+            <div><h3 id="liq-title">流动性监测</h3><p>从货币与信用，到融资成本和市场交易冲击</p></div>
+            <div class="section-actions">
+              <button class="text-button" data-info="liq-glossary" type="button">指标指南</button>
+              <button class="text-button" data-info="liq-api" type="button">API 规范</button>
+              <button class="text-button" data-info="liq-method" type="button">数据口径</button>
+            </div>
+          </div>
+          <div class="liquidity-glance" id="liq-glance" aria-label="流动性关键读数"></div>
+          <div class="plot-controls">
+            <div class="plot-tabs" id="liq-tabs" aria-label="流动性层次"></div>
+            <div class="plot-actions">
+              <div class="segmented chart-ranges" id="liq-ranges" aria-label="流动性时间范围"></div>
+              <label class="select-wrap chart-range-compact">
+                <span class="sr-only">流动性时间范围</span>
+                <select id="liq-range-select"></select>
+              </label>
+              <button class="text-button liq-sync-btn" id="liq-sync" type="button" title="通过后端刷新全站数据">刷新数据</button>
+              <button class="text-button export-button" id="liq-export" type="button" aria-label="导出流动性 CSV"><span class="export-label">导出 </span>CSV</button>
+            </div>
+          </div>
+          <div class="liquidity-view-bar">
+            <div class="segmented" id="liq-views" aria-label="流动性指标组合"></div>
+            <span class="chart-range-info" id="liq-range-info"></span>
+          </div>
+          <div class="plot-wrap">
+            <canvas id="liq-trend" tabindex="0" aria-labelledby="liq-title" aria-describedby="liq-description">可导出 CSV 查看流动性观测。</canvas>
+            <div class="liq-empty" id="liq-empty" hidden></div>
+            <div class="tooltip" id="liq-tip" hidden></div>
+          </div>
+          <div class="legend liquidity-legend" id="liq-legend" aria-label="显示或隐藏流动性指标"></div>
+          <p class="liquidity-caption" id="liq-description"></p>
+        </section>
+        <aside class="panel briefing" aria-labelledby="brief-title">
+          <div class="panel-head">
+            <div><h3 id="brief-title">宏观解读</h3><p>基于数据与本地规则</p></div>
+            <button type="button" class="outline-button" data-info="brief">查看证据与反证</button>
+          </div>
+          <div id="brief-list"></div>
+        </aside>
+      </div>
+      <div class="sub-grid rate-grid">
+        <article class="panel rate-curve">
+          <div class="panel-head"><div><h3>美国国债期限曲线</h3><p id="curve-date"></p></div><span class="badge blue-badge">CMT</span></div>
+          <canvas id="curve" aria-label="当期与约一月前美国国债期限曲线"></canvas>
+          <div id="curve-points" class="curve-points"></div>
+          <div id="curve-change" class="curve-change"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><div><h3>利率拆解</h3><p>政策执行 · 实际收益率 · 利差</p></div></div>
+          <div id="rate-table"></div>
+        </article>
+      </div>
+      <section id="history" class="history-study" aria-labelledby="history-title" hidden>
+        <div class="history-head">
+          <div>
+            <h2 id="history-title">历史研究</h2>
+            <p id="history-coverage">选择季度，同步查看利率、通胀、融资与流动性</p>
+          </div>
+          <div class="section-actions">
+            <button class="text-button" type="button" data-info="history-method">历史数据口径</button>
+            <button class="text-button" id="history-close" type="button">收起</button>
+          </div>
+        </div>
+        <article class="panel history-timeline">
+          <div class="panel-head history-timeline-head">
+            <div><h3>季度时间轴</h3><p>点击图中季度，或拖动下方滑块锁定</p></div>
+            <div class="history-controls">
+              <label class="select-wrap"><span class="sr-only">时间轴选中季度</span><select id="history-focus"></select></label>
+              <button class="badge interactive" id="history-set-a" type="button">设为 A</button>
+              <button class="badge interactive" id="history-set-b" type="button">设为 B</button>
+            </div>
+          </div>
+          <div class="history-tracks" id="history-tracks"></div>
+          <div class="quarter-scrub">
+            <label class="sr-only" for="history-slider">用方向键在季度间切换</label>
+            <input type="range" min="0" max="35" step="1" id="history-slider">
+            <div class="quarter-years" id="quarter-years" aria-hidden="true"></div>
+          </div>
+          <p class="history-timeline-note">时间轴末端虚线表示季中快照，净融资采用当季官方估算。</p>
+          <div class="history-focus-summary" id="history-focus-summary" aria-live="polite"></div>
+        </article>
+        <article class="panel history-compare">
+          <div class="panel-head history-timeline-head">
+            <div><h3>双季度对照</h3><p>并排看两个时期的曲线形态、财政与融资条件</p></div>
+            <div class="history-controls">
+              <label class="select-wrap quarter-a"><span class="select-mark">A</span><span class="sr-only">季度 A</span><select id="history-a"></select></label>
+              <label class="select-wrap quarter-b"><span class="select-mark">B</span><span class="sr-only">季度 B</span><select id="history-b"></select></label>
+            </div>
+          </div>
+          <div id="history-presets" class="history-presets" aria-label="历史对照预设"></div>
+          <div class="history-charts">
+            <section class="history-chart">
+              <h4>美国国债期限曲线</h4>
+              <div id="history-curve-legend" class="history-chart-meta"></div>
+              <canvas id="history-curve" role="img" aria-label="A 与 B 国债期限曲线" aria-describedby="history-curve-values">可在下方查看各期限收益率与变化。</canvas>
+              <div id="history-curve-values" class="table-scroll"></div>
+            </section>
+            <section class="history-chart">
+              <h4>准备金变动分解</h4>
+              <p class="history-chart-meta">相比前一季末 · 亿美元</p>
+              <div id="history-balance-bars"></div>
+            </section>
+          </div>
+          <div class="history-tables">
+            <section class="history-chart">
+              <h4>利率、通胀与财政融资</h4>
+              <div id="history-economy-table"></div>
+            </section>
+            <section class="history-chart">
+              <h4>美元流动性存量</h4>
+              <div id="history-liquidity-table"></div>
+            </section>
+          </div>
+          <div class="history-source-grid" id="history-compare-sources"></div>
+        </article>
+      </section>
+    </section>
+
+    <section class="section-block" id="liquidity" aria-labelledby="liquidity-title">
+      <div class="section-title"><h2 id="liquidity-title">美元流动性与财政</h2><button class="text-button" type="button" data-info="balance">三水池口径</button></div>
+      <div class="sub-grid">
+        <article class="panel">
+          <div class="panel-head"><div><h3>美联储资产负债表</h3><p id="balance-date"></p></div><span class="badge blue-badge">H.4.1</span></div>
+          <div class="balance-bar" id="balance-bar" aria-hidden="true"></div>
+          <div id="balance-table"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><div><h3>美国财政部季度融资</h3><p id="qra-disclosure">财政部披露 · 亿美元</p></div><button type="button" class="badge interactive" data-info="qra">QRA 口径</button></div>
+          <div id="qra-table"></div>
+          <div class="qra-callout" id="qra-package"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-block" id="economy" aria-labelledby="economy-title">
+      <div class="section-title"><h2 id="economy-title">通胀、就业与增长</h2><span>参考期与发布口径</span></div>
+      <div class="sub-grid">
+        <article class="panel">
+          <div class="panel-head"><div><h3>美国经济数据</h3><p>物价、就业与实际产出</p></div></div>
+          <div id="economy-table"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><div><h3>全球宏观对照</h3><p>通胀同比 · 各经济体发布口径</p></div></div>
+          <div id="world-list" class="world-list"></div>
+          <div class="world-rates">
+            <h4>主要央行利率与操作</h4>
+            <div id="world-rates-table"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-block" id="markets" aria-labelledby="markets-title">
+      <div class="section-title"><h2 id="markets-title">跨资产表现</h2><span>价格与最近一期变动</span></div>
+      <article class="panel market-panel">
+        <div class="panel-head"><div><h3>市场报价</h3><p>权益、外汇、商品与风险指标</p></div><div class="segmented" id="market-filter" aria-label="筛选资产类型"></div></div>
+        <div id="market-table"></div>
+      </article>
+    </section>
+
+    <section class="section-block" id="calendar" aria-labelledby="calendar-title">
+      <div class="section-title"><h2 id="calendar-title">经济日历</h2><span>统一为北京时间</span></div>
+      <article class="panel">
+        <div class="panel-head"><div><h3>重要发布</h3><p>按官方排程展示</p></div><div class="segmented" id="calendar-filter" aria-label="筛选经济日历"></div></div>
+        <div class="calendar-list" id="calendar-list"></div>
+      </article>
+    </section>
+
+    <footer><span>宏观罗盘 <i></i> <span id="footer-data-status">正在读取本地数据</span></span><button type="button" class="text-button" data-info="method">数据来源与说明</button></footer>
+  </main>
+
+  <dialog class="modal" id="details" aria-labelledby="detail-title">
+    <div class="modal-inner">
+      <button type="button" class="close-button" aria-label="关闭" data-close="details">×</button>
+      <div id="detail-body"></div>
+    </div>
+  </dialog>
+  <dialog class="modal search-modal" id="search" aria-labelledby="search-title">
+    <div class="modal-inner">
+      <button type="button" class="close-button" aria-label="关闭" data-close="search">×</button>
+      <h2 id="search-title">搜索指标</h2>
+      <label class="sr-only" for="search-input">输入指标名称或代码</label>
+      <input id="search-input" type="search" placeholder="搜索 CPI、国债、准备金…" autocomplete="off">
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <noscript>请启用浏览器 JavaScript 以查看离线指标和图表。</noscript>
+  
+  
+  
+  
+  <script type="module" src="/live.js"></script>
+</body>
+</html>

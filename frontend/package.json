@@ -1,0 +1,10 @@
+{
+  "name": "macro-compass-frontend",
+  "private": true,
+  "scripts": {
+    "test": "node tests/smoke.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.55.0"
+  }
+}

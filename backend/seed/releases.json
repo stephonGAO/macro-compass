@@ -1,0 +1,46 @@
+{
+  "cpi": {
+    "2026-09-01": {
+      "date": "2026-10-14",
+      "url": "https://www.bls.gov/news.release/archives/cpi_10142026.htm"
+    },
+    "2026-10-01": {
+      "date": "2026-11-10",
+      "url": "https://www.bls.gov/news.release/archives/cpi_11102026.htm"
+    },
+    "2026-11-01": {
+      "date": "2026-12-10",
+      "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm"
+    }
+  },
+  "pce": {
+    "2026-09-01": {
+      "date": "2026-10-29",
+      "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-september-2026"
+    },
+    "2026-10-01": {
+      "date": "2026-11-25",
+      "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026"
+    }
+  },
+  "jobs": {
+    "2026-11-01": {
+      "date": "2026-12-04",
+      "url": "https://www.bls.gov/news.release/archives/empsit_12042026.htm"
+    }
+  },
+  "h41": {
+    "2026-07-08": {
+      "date": "2026-07-09",
+      "url": "https://www.federalreserve.gov/releases/h41/20260709/"
+    },
+    "2026-11-25": {
+      "date": "2026-11-27",
+      "url": "https://www.federalreserve.gov/releases/h41/20261127/"
+    },
+    "2026-12-09": {
+      "date": "2026-12-10",
+      "url": "https://www.federalreserve.gov/releases/h41/20261210/"
+    }
+  }
+}

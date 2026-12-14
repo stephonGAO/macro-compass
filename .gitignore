@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+backend/runtime/
+.pytest_cache/
+.env
+node_modules/
+test-results/
